@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trash — Personal App Hub</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/img/logo.svg">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/assistant.css">
+</head>
+<body data-page="trash">
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/" class="brand">
+        <img id="brand-logo" src="/assets/img/logo.svg" alt="Hub Logo" class="brand-logo">
+        <span id="brand-title" class="brand-text">Personal App Hub</span>
+      </a>
+      <div class="nav-actions">
+        <a href="/" class="btn btn-secondary btn-sm">← My Hub</a>
+        <a href="/stats.html" class="btn btn-ghost btn-sm">Stats</a>
+        <a href="/profile.html" class="btn btn-ghost btn-sm">Profile</a>
+        <button id="theme-toggle-btn" class="btn btn-ghost btn-icon" type="button" aria-label="Toggle theme">🌙</button>
+        <button id="trash-logout-btn" class="btn btn-ghost btn-sm" type="button">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Trash</h1>
+        <p class="page-subtitle">Removed apps stay recoverable here for 30 days before permanent cleanup.</p>
+      </div>
+    </div>
+
+    <div id="trash-container" class="card" style="padding: 18px;"></div>
+  </main>
+
+  <script src="/js/config.js"></script>
+  <script type="module" src="/js/trash.js"></script>
+  <script type="module" src="/js/assistant.js"></script>
+</body>
+</html>

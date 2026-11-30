@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — Personal App Hub</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/img/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body data-page="register">
+  <main class="auth-page">
+    <section class="auth-card" aria-label="Create account">
+      <div class="auth-header">
+        <img id="brand-logo" class="auth-logo" src="/assets/img/logo.svg" alt="App Hub logo">
+        <h1 id="brand-title">Personal App Hub</h1>
+        <p>Create your account to build your private app hub</p>
+      </div>
+
+      <div id="auth-alert" class="alert-box hidden" role="alert"></div>
+
+      <form id="register-form">
+        <div class="form-group">
+          <label class="form-label" for="reg-name">Full name</label>
+          <input class="form-control" id="reg-name" type="text" required minlength="2" placeholder="Aarav Sharma">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-email">Email address</label>
+          <input class="form-control" id="reg-email" type="email" autocomplete="email" required placeholder="aarav@apphub.edu">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-password">Password (min 8 chars)</label>
+          <input class="form-control" id="reg-password" type="password" autocomplete="new-password" required minlength="8" placeholder="••••••••">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-confirm">Confirm password</label>
+          <input class="form-control" id="reg-confirm" type="password" autocomplete="new-password" required minlength="8" placeholder="••••••••">
+        </div>
+        <button class="btn btn-primary" type="submit" style="width: 100%; margin-top: 6px;">Create Account</button>
+        <div class="auth-footer">
+          <span>Already have an account?</span>
+          <a href="/login.html">Sign in</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="/js/config.js"></script>
+  <script type="module" src="/js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile — Personal App Hub</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/img/logo.svg">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body data-page="profile">
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/" class="brand">
+        <img id="brand-logo" src="/assets/img/logo.svg" alt="Hub Logo" class="brand-logo">
+        <span id="brand-title" class="brand-text">Personal App Hub</span>
+      </a>
+      <div class="nav-actions">
+        <a href="/" class="btn btn-secondary btn-sm">← My Hub</a>
+        <a href="/stats.html" class="btn btn-ghost btn-sm">Stats</a>
+        <a href="/trash.html" class="btn btn-ghost btn-sm">Trash</a>
+        <button id="theme-toggle-btn" class="btn btn-ghost btn-icon" type="button" aria-label="Toggle theme">🌙</button>
+        <button id="profile-logout-btn" class="btn btn-ghost btn-sm" type="button">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">My Profile & Preferences</h1>
+        <p class="page-subtitle">Manage your display details, Hub AI confirmation mode, password, and account data.</p>
+      </div>
+    </div>
+
+    <div class="profile-grid">
+      <!-- Profile & Hub AI Preferences -->
+      <section class="card profile-card">
+        <h2>Personal & AI Settings</h2>
+        <form id="profile-form" style="display: flex; flex-direction: column; gap: 14px;">
+          <div class="form-group">
+            <label class="form-label" for="profile-email">Email</label>
+            <input id="profile-email" class="form-control" type="email" disabled>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="profile-name">Display Name</label>
+            <input id="profile-name" class="form-control" type="text" required minlength="2" maxlength="100">
+          </div>
+          <div class="form-group">
+            <span class="form-label">Avatar</span>
+            <div id="avatar-picker" class="avatar-picker"></div>
+            <input id="profile-avatar" class="form-control" type="text" maxlength="20">
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div class="form-group">
+              <label class="form-label" for="profile-theme">Theme</label>
+              <select id="profile-theme" class="form-control">
+                <option value="system">System</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="profile-view">Default Hub View</label>
+              <select id="profile-view" class="form-control">
+                <option value="grid">Grid View</option>
+                <option value="list">List View</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group" style="padding: 10px 12px; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: var(--bg-surface-subtle);">
+            <label style="display: flex; align-items: flex-start; gap: 8px; cursor: pointer;">
+              <input id="profile-ai-confirm-all" type="checkbox" style="margin-top: 3px;">
+              <span>
+                <strong style="font-size: 0.9rem;">Always ask confirmation before Hub AI edits or adds apps</strong>
+                <span class="text-muted" style="display: block; font-size: 0.78rem; margin-top: 2px;">
+                  When unchecked (default), non-destructive AI edits apply immediately with a 10-minute Undo button. Removals always ask confirmation.
+                </span>
+              </span>
+            </label>
+          </div>
+          <button class="btn btn-primary" type="submit">Save Preferences</button>
+        </form>
+      </section>
+
+      <!-- Security & Account Deletion -->
+      <div style="display: flex; flex-direction: column; gap: 20px;">
+        <section class="card profile-card">
+          <h2>Change Password</h2>
+          <form id="password-form" style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="form-group">
+              <label class="form-label" for="pw-current">Current Password</label>
+              <input id="pw-current" class="form-control" type="password" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pw-new">New Password</label>
+              <input id="pw-new" class="form-control" type="password" required minlength="8" placeholder="At least 8 chars, mixed case + digit">
+            </div>
+            <button class="btn btn-secondary" type="submit">Update Password</button>
+          </form>
+        </section>
+
+        <section class="card profile-card danger-zone">
+          <h2 style="color: var(--status-down);">Delete My Account</h2>
+          <p class="text-muted" style="font-size: 0.86rem; margin-bottom: 14px;">
+            Permanently deletes your profile, personal apps, categories, launch history, and Hub AI chat history. This cannot be undone.
+          </p>
+          <button id="delete-account-btn" class="btn btn-danger" type="button">Delete My Account</button>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/config.js"></script>
+  <script type="module" src="/js/profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Stats — Personal App Hub</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/img/logo.svg">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/assistant.css">
+</head>
+<body data-page="stats">
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/" class="brand">
+        <img id="brand-logo" src="/assets/img/logo.svg" alt="Hub Logo" class="brand-logo">
+        <span id="brand-title" class="brand-text">Personal App Hub</span>
+      </a>
+      <div class="nav-actions">
+        <a href="/" class="btn btn-secondary btn-sm">← My Hub</a>
+        <a href="/trash.html" class="btn btn-ghost btn-sm">Trash</a>
+        <a href="/profile.html" class="btn btn-ghost btn-sm">Profile</a>
+        <button id="theme-toggle-btn" class="btn btn-ghost btn-icon" type="button" aria-label="Toggle theme">🌙</button>
+        <button id="stats-logout-btn" class="btn btn-ghost btn-sm" type="button">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">My Hub Stats</h1>
+        <p class="page-subtitle">Your private usage metrics, launch history, unused apps, and personal activity log.</p>
+      </div>
+    </div>
+
+    <div id="stats-summary" class="stats-cards-grid"></div>
+
+    <div class="profile-grid" style="margin-bottom: 20px;">
+      <section class="card profile-card">
+        <h2>Launches per Week (Last 8 Weeks)</h2>
+        <div id="weekly-chart-host"></div>
+      </section>
+
+      <section class="card profile-card">
+        <h2>Most Used Apps</h2>
+        <div id="most-used-host"></div>
+      </section>
+    </div>
+
+    <div class="profile-grid">
+      <section class="card profile-card">
+        <h2>Apps Never Launched</h2>
+        <div id="never-used-host"></div>
+      </section>
+
+      <section class="card profile-card">
+        <h2>My Activity Log (UI & AI)</h2>
+        <div id="audit-log-host" style="max-height: 360px; overflow-y: auto;"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/js/config.js"></script>
+  <script type="module" src="/js/stats.js"></script>
+  <script type="module" src="/js/assistant.js"></script>
+</body>
+</html>

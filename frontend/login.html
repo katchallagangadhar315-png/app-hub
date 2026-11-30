@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — Personal App Hub</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/img/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body data-page="login">
+  <main class="auth-page">
+    <section class="auth-card" aria-label="Sign in">
+      <div class="auth-header">
+        <img id="brand-logo" class="auth-logo" src="/assets/img/logo.svg" alt="App Hub logo">
+        <h1 id="brand-title">Personal App Hub</h1>
+        <p>Sign in to open your private app launcher and Hub AI</p>
+      </div>
+
+      <div id="auth-alert" class="alert-box hidden" role="alert"></div>
+
+      <!-- Login Form -->
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email address</label>
+          <input class="form-control" id="login-email" type="email" autocomplete="email" required placeholder="you@apphub.edu">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password</label>
+          <input class="form-control" id="login-password" type="password" autocomplete="current-password" required placeholder="••••••••">
+        </div>
+        <button class="btn btn-primary" type="submit" style="width: 100%; margin-top: 6px;">Sign In</button>
+        <div class="auth-footer">
+          <a href="#" id="show-forgot-btn">Forgot password?</a>
+          <a href="/register.html">Create an account</a>
+        </div>
+      </form>
+
+      <!-- Forgot Password Form -->
+      <form id="forgot-form" class="hidden">
+        <div class="form-group">
+          <label class="form-label" for="forgot-email">Account email</label>
+          <input class="form-control" id="forgot-email" type="email" required placeholder="you@apphub.edu">
+          <span class="form-hint">Generates a password reset token (logged to server console if SMTP is not configured).</span>
+        </div>
+        <button class="btn btn-primary" type="submit" style="width: 100%;">Send Reset Link</button>
+        <div class="auth-footer">
+          <a href="#" id="back-to-login-btn">Back to sign in</a>
+        </div>
+      </form>
+
+      <!-- Reset Password Form -->
+      <form id="reset-form" class="hidden">
+        <div class="form-group">
+          <label class="form-label" for="reset-token">Reset token</label>
+          <input class="form-control mono" id="reset-token" type="text" required placeholder="Paste reset token">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reset-password">New password (min 8 chars)</label>
+          <input class="form-control" id="reset-password" type="password" minlength="8" required placeholder="••••••••">
+        </div>
+        <button class="btn btn-primary" type="submit" style="width: 100%;">Update Password</button>
+        <div class="auth-footer">
+          <a href="#" id="back-from-reset-btn">Back to sign in</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="/js/config.js"></script>
+  <script type="module" src="/js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My App Hub</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/img/logo.svg">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/assistant.css">
+</head>
+<body data-page="launcher">
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/" class="brand">
+        <img id="brand-logo" src="/assets/img/logo.svg" alt="Hub Logo" class="brand-logo">
+        <span id="brand-title" class="brand-text">Personal App Hub</span>
+      </a>
+
+      <div class="nav-search">
+        <span class="nav-search-icon" aria-hidden="true">🔍</span>
+        <input
+          id="search-input"
+          class="form-control"
+          type="search"
+          placeholder="Search your apps and press Enter to launch..."
+          aria-label="Search applications"
+          autocomplete="off"
+        >
+        <span class="nav-search-kbd" aria-hidden="true">/</span>
+      </div>
+
+      <div class="nav-actions">
+        <a href="/stats.html" class="btn btn-ghost btn-sm">Stats</a>
+        <a href="/trash.html" class="btn btn-ghost btn-sm">Trash</a>
+        <button id="theme-toggle-btn" class="btn btn-ghost btn-icon" type="button" aria-label="Toggle theme" title="Toggle Light/Dark theme">🌙</button>
+
+        <div class="user-menu">
+          <button id="nav-user-btn" class="user-pill" type="button" aria-expanded="false" aria-haspopup="true">
+            <span id="nav-user-avatar" class="user-avatar">🙂</span>
+            <span id="nav-user-name">User</span>
+          </button>
+          <div id="nav-user-menu" class="dropdown-menu hidden" role="menu">
+            <a href="/profile.html" class="dropdown-item" role="menuitem">👤 My Profile & AI Settings</a>
+            <a href="/stats.html" class="dropdown-item" role="menuitem">📊 My Usage Stats</a>
+            <a href="/trash.html" class="dropdown-item" role="menuitem">🗑️ Trash (Restore)</a>
+            <hr class="dropdown-divider">
+            <button id="nav-logout-btn" class="dropdown-item danger" type="button" role="menuitem">🚪 Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main container">
+    <div id="auth-loading-overlay" class="empty-state" style="margin-bottom: 18px;" aria-live="polite">
+      <div class="empty-state-icon">⏳</div>
+      <h3>Loading your App Hub...</h3>
+      <p>Verifying your session with the backend server.</p>
+    </div>
+    <div class="hub-toolbar">
+      <div>
+        <h1 class="page-title" style="font-size: 1.35rem; margin-bottom: 2px;">My Hub</h1>
+        <p class="text-muted" style="font-size: 0.86rem;">Your private launcher. Organize apps, categories, favorites, or chat with Hub AI.</p>
+      </div>
+      <div class="hub-toolbar-actions">
+        <button id="open-add-app-btn" class="btn btn-primary btn-sm" type="button">+ Add App</button>
+        <button id="open-catalog-btn" class="btn btn-secondary btn-sm" type="button">Browse Catalog</button>
+        <button id="open-categories-btn" class="btn btn-secondary btn-sm" type="button">Categories</button>
+        <button id="export-hub-btn" class="btn btn-ghost btn-sm" type="button" title="Export your apps & categories JSON">Export</button>
+        <button id="import-hub-btn" class="btn btn-ghost btn-sm" type="button" title="Import apps & categories JSON">Import</button>
+        <input id="import-hub-file" type="file" accept=".json,application/json" class="hidden">
+      </div>
+    </div>
+
+    <div class="launcher-toolbar">
+      <div id="category-pills" class="category-pills" role="tablist" aria-label="Filter by category"></div>
+
+      <div class="toolbar-controls">
+        <select id="filter-tag" class="form-control" style="width: auto; min-width: 120px;" aria-label="Filter by tag">
+          <option value="all">All Tags</option>
+        </select>
+
+        <select id="filter-status" class="form-control" style="width: auto; min-width: 120px;" aria-label="Filter by health status">
+          <option value="all">All Status</option>
+          <option value="online">Online</option>
+          <option value="slow">Slow</option>
+          <option value="down">Down</option>
+        </select>
+
+        <select id="sort-select" class="form-control" style="width: auto; min-width: 140px;" aria-label="Sort applications">
+          <option value="custom">Sort: Custom Order</option>
+          <option value="name">Sort: A – Z</option>
+          <option value="most_used">Sort: Most Used</option>
+          <option value="recently_added">Sort: Recently Added</option>
+        </select>
+
+        <div class="view-toggle" role="group" aria-label="Layout view">
+          <button id="view-grid-btn" type="button" class="active" title="Grid View" aria-label="Grid View">⊞</button>
+          <button id="view-list-btn" type="button" title="List View" aria-label="List View">☰</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Favorites Row -->
+    <section id="favorites-section" class="section-block hidden">
+      <div class="section-header">
+        <h2 class="section-title">★ Favorites</h2>
+        <span id="favorites-count" class="section-count">0</span>
+      </div>
+      <div id="favorites-grid" class="apps-grid"></div>
+    </section>
+
+    <!-- Recently Used Row -->
+    <section id="recent-section" class="section-block hidden">
+      <div class="section-header">
+        <h2 class="section-title">🕒 Recently Used</h2>
+        <span id="recent-count" class="section-count">0</span>
+      </div>
+      <div id="recent-grid" class="apps-grid"></div>
+    </section>
+
+    <!-- Categorized Apps Catalog -->
+    <div id="catalog-container"></div>
+  </main>
+
+  <!-- Add / Edit Personal App Modal -->
+  <div id="app-editor-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="app-editor-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="app-editor-title" class="modal-title">Add App</h3>
+        <button id="app-editor-close" class="btn btn-ghost btn-sm" type="button" aria-label="Close">✕</button>
+      </div>
+      <form id="app-editor-form">
+        <div class="modal-body" style="display: flex; flex-direction: column; gap: 12px;">
+          <input id="app-edit-id" type="hidden">
+          <div class="form-group">
+            <label class="form-label" for="app-edit-name">App Name</label>
+            <input id="app-edit-name" class="form-control" type="text" required maxlength="120" placeholder="e.g. CodeChef">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="app-edit-url">URL</label>
+            <input id="app-edit-url" class="form-control" type="url" required maxlength="500" placeholder="https://www.codechef.com">
+          </div>
+          <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div>
+              <label class="form-label" for="app-edit-category">Category</label>
+              <select id="app-edit-category" class="form-control"></select>
+            </div>
+            <div>
+              <label class="form-label" for="app-edit-open-mode">Open Mode</label>
+              <select id="app-edit-open-mode" class="form-control">
+                <option value="new_tab">New Tab</option>
+                <option value="same_tab">Same Tab</option>
+                <option value="iframe">In-Hub Modal (iframe)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div>
+              <label class="form-label" for="app-edit-icon">Icon (Emoji / Text)</label>
+              <input id="app-edit-icon" class="form-control" type="text" maxlength="100" placeholder="e.g. 💻">
+            </div>
+            <div>
+              <label class="form-label" for="app-edit-tags">Tags (comma separated)</label>
+              <input id="app-edit-tags" class="form-control" type="text" maxlength="200" placeholder="coding, dsa">
+            </div>
+          </div>
+          <div id="app-icon-upload-wrap" class="form-group hidden">
+            <label class="form-label" for="app-edit-icon-file">Or Upload Custom Icon (PNG/SVG/WEBP)</label>
+            <input id="app-edit-icon-file" class="form-control" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="app-edit-desc">Description</label>
+            <textarea id="app-edit-desc" class="form-control" rows="2" maxlength="1000" placeholder="Optional short description..."></textarea>
+          </div>
+          <div style="display: flex; gap: 18px; flex-wrap: wrap;">
+            <label style="display: flex; align-items: center; gap: 6px; font-size: 0.88rem; cursor: pointer;">
+              <input id="app-edit-fav" type="checkbox"> Pin to Favorites
+            </label>
+            <label style="display: flex; align-items: center; gap: 6px; font-size: 0.88rem; cursor: pointer;">
+              <input id="app-edit-health" type="checkbox" checked> Enable Health Checks
+            </label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="app-editor-cancel" class="btn btn-secondary" type="button">Cancel</button>
+          <button id="app-editor-submit" class="btn btn-primary" type="submit">Save App</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Browse Global Catalog Picker Modal -->
+  <div id="catalog-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="catalog-modal-title">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 id="catalog-modal-title" class="modal-title">Browse App Catalog (200+ Popular Apps)</h3>
+        <button id="catalog-modal-close" class="btn btn-ghost btn-sm" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <input id="catalog-search-input" class="form-control" style="flex: 1; min-width: 180px;" type="search" placeholder="Search CodeChef, Figma, Zerodha, Notion...">
+          <select id="catalog-category-filter" class="form-control" style="width: auto; min-width: 140px;">
+            <option value="">All Categories</option>
+          </select>
+        </div>
+        <div id="catalog-picker-list" class="catalog-picker-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Manage Personal Categories Modal -->
+  <div id="categories-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="categories-modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="categories-modal-title" class="modal-title">Manage My Categories</h3>
+        <button id="categories-modal-close" class="btn btn-ghost btn-sm" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="category-create-form" style="display: flex; gap: 8px; align-items: center;">
+          <input id="cat-new-name" class="form-control" type="text" required maxlength="80" placeholder="New category name (e.g. Finance)">
+          <input id="cat-new-color" type="color" value="#4f46e5" style="width: 42px; height: 38px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: transparent;">
+          <button class="btn btn-primary btn-sm" type="submit">Add</button>
+        </form>
+        <div id="cat-manage-list" class="cat-manage-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- In-Hub Iframe App Modal -->
+  <div id="iframe-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="iframe-modal-title">
+    <div class="modal modal-xl">
+      <div class="modal-header">
+        <h3 id="iframe-modal-title" class="modal-title">App Viewer</h3>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <a id="iframe-external-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Open in New Tab ↗</a>
+          <button id="iframe-modal-close" class="btn btn-ghost btn-sm" type="button" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div class="modal-body" style="padding: 0;">
+        <iframe id="iframe-modal-frame" class="iframe-frame" title="Embedded application" sandbox="allow-same-origin allow-scripts allow-forms allow-popups"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div id="assistant-mount"></div>
+
+  <script src="/js/config.js"></script>
+  <script type="module" src="/js/launcher.js"></script>
+  <script type="module" src="/js/assistant.js"></script>
+</body>
+</html>

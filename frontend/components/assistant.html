@@ -1,0 +1,63 @@
+<div id="hub-ai-root" class="hub-ai-root">
+  <button
+    id="hub-ai-fab"
+    class="hub-ai-fab"
+    type="button"
+    aria-label="Open Hub AI assistant (Ctrl+J)"
+    title="Open Hub AI (Ctrl/Cmd + J)"
+  >
+    <span aria-hidden="true">✨</span>
+    <span>Hub AI</span>
+  </button>
+
+  <aside
+    id="hub-ai-drawer"
+    class="hub-ai-drawer hidden"
+    role="dialog"
+    aria-modal="false"
+    aria-labelledby="hub-ai-title"
+  >
+    <header class="hub-ai-header">
+      <div class="hub-ai-title-wrap">
+        <span aria-hidden="true">✨</span>
+        <h2 id="hub-ai-title">Hub AI</h2>
+        <span id="hub-ai-mode-badge" class="badge badge-muted">Loading</span>
+      </div>
+      <div class="hub-ai-header-actions">
+        <button id="hub-ai-clear-btn" class="btn btn-ghost btn-sm" type="button" title="Clear chat history">Clear</button>
+        <button id="hub-ai-close-btn" class="btn btn-ghost btn-sm" type="button" aria-label="Close Hub AI">✕</button>
+      </div>
+    </header>
+
+    <div id="hub-ai-notice" class="hub-ai-notice hidden" role="status"></div>
+
+    <div id="hub-ai-messages" class="hub-ai-messages" aria-live="polite"></div>
+
+    <div id="hub-ai-suggestions" class="hub-ai-suggestions" aria-label="Suggested prompts">
+      <button type="button" class="hub-ai-chip" data-prompt="Add an app">Add an app</button>
+      <button type="button" class="hub-ai-chip" data-prompt="Clean up my hub">Clean up my hub</button>
+      <button type="button" class="hub-ai-chip" data-prompt="Which apps are down right now?">What's down?</button>
+      <button type="button" class="hub-ai-chip" data-prompt="Show my favorites">Favorites</button>
+    </div>
+
+    <form id="hub-ai-form" class="hub-ai-input-bar">
+      <label class="sr-only" for="hub-ai-input">Ask Hub AI</label>
+      <input
+        id="hub-ai-input"
+        class="form-control hub-ai-input"
+        type="text"
+        maxlength="1000"
+        autocomplete="off"
+        placeholder="Ask Hub AI (e.g. Add CodeChef, Clean up my hub)"
+      >
+      <button
+        id="hub-ai-mic-btn"
+        class="btn btn-secondary btn-icon hidden"
+        type="button"
+        aria-label="Voice input"
+        title="Speak your command"
+      >🎤</button>
+      <button id="hub-ai-send-btn" class="btn btn-primary btn-sm" type="submit">Send</button>
+    </form>
+  </aside>
+</div>

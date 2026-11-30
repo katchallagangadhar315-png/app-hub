@@ -1,0 +1,22 @@
+services:
+  app-hub:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: enterprise-app-hub
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: sqlite:////app/backend/data/app_hub.db
+      ENVIRONMENT: production
+      DEBUG: "false"
+    volumes:
+      - app_hub_data:/app/backend/data
+      - app_hub_uploads:/app/backend/app/uploads
+    restart: unless-stopped
+
+volumes:
+  app_hub_data:
+  app_hub_uploads:
