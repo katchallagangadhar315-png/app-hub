@@ -76,7 +76,7 @@ def upgrade() -> None:
             sa.text("SELECT id, user_id, action, source, details, created_at FROM audit_logs ORDER BY id ASC")
         ).fetchall()
 
-    # 1. Drop obsolete tables
+    # 1. Drop obsolete tables (drop apps before categories to satisfy PostgreSQL FK constraints)
     for tbl in (
         "access_requests",
         "app_groups",
@@ -87,6 +87,7 @@ def upgrade() -> None:
         "app_health_logs",
         "favorites",
         "launch_logs",
+        "apps",
     ):
         op.drop_table(tbl)
 
@@ -303,8 +304,7 @@ def upgrade() -> None:
                 {"id": lid, "uid": luid, "aid": laid, "ts": lts},
             )
 
-    # 7. Drop legacy apps table
-    op.drop_table("apps")
+    # 7. (Legacy apps table already dropped in step 1 before categories)
 
     # 8. Update assistant_actions columns & status values
     with op.batch_alter_table("assistant_actions", schema=None) as batch_op:

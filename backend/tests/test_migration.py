@@ -63,3 +63,4 @@ def test_alembic_postgresql_offline_sql_generation():
     assert "create table user_apps" in sql_out
     assert "default false" in sql_out
     assert "uq_user_app_lower_url" in sql_out
+    assert sql_out.index("drop table apps;") < sql_out.index("drop table categories;")
